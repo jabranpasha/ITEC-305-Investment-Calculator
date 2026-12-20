@@ -1,6 +1,8 @@
+import investmentCalcLogo from "../assets/investment-calculator-logo.png";
 function Header(){
     return (
-        <header>
+        <header id = "header">
+            <img src = {investmentCalcLogo} alt = "Investment Calculator Logo" />
             <h1>Investment Calculator</h1>
         </header>
     );
