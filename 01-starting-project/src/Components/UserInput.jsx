@@ -1,4 +1,4 @@
-    function UserInput(){
+    function UserInput({ userInput, onChange }) {
         return (
             <section id= "user-input">
                 <div className = "input-group">
