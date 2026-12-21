@@ -10,8 +10,14 @@ function App() {
     duration: 12,
   });
      
-  return (
+    function handleChange(inputIdentifier, newValue) {
+      setUserInput((prevInput) => ({
+    ...prevInput, 
+    [inputIdentifier]: +newValue,
+    }));
+  }
 
+  return (
     <>
       <Header />
       <UserInput />
