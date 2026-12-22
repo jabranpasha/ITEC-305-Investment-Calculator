@@ -3,6 +3,11 @@ import { calculateInvestmentResults, formatter } from "../util/investment";
 function Results({ input }) {
   const results = calculateInvestmentResults(input);
 
+  // Recover the starting amount from year 1
+  // To find what we started with we just take the end value and subtract interest earned, and money added that year
+  const initialInvestment =
+    results[0].valueEndOfYear - results[0].interest - results[0].annualInvestment;
+
   return (
     <table id="result">
       <thead>
@@ -15,15 +20,23 @@ function Results({ input }) {
         </tr>
       </thead>
       <tbody>
-        {results.map((yearData) => (
-          <tr key={yearData.year}>
-            <td>{yearData.year}</td>
-            <td>{formatter.format(yearData.valueEndOfYear)}</td>
-            <td>{formatter.format(yearData.interest)}</td>
-            <td>TODO</td>
-            <td>TODO</td>
-          </tr>
-        ))}
+        {results.map((yearData) => {
+          const totalInterest =
+            yearData.valueEndOfYear -
+            yearData.annualInvestment * yearData.year -
+            initialInvestment;
+          const totalAmountInvested = yearData.valueEndOfYear - totalInterest;
+
+          return (
+            <tr key={yearData.year}>
+              <td>{yearData.year}</td>
+              <td>{formatter.format(yearData.valueEndOfYear)}</td>
+              <td>{formatter.format(yearData.interest)}</td>
+              <td>{formatter.format(totalInterest)}</td>
+              <td>{formatter.format(totalAmountInvested)}</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
