@@ -1,4 +1,8 @@
+import { calculateInvestmentResults, formatter } from "../util/investment";
+
 function Results({ input }) {
+  const results = calculateInvestmentResults(input);
+
   return (
     <table id="result">
       <thead>
@@ -11,13 +15,15 @@ function Results({ input }) {
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>1</td>
-          <td>$10,850</td>
-          <td>$550</td>
-          <td>$550</td>
-          <td>$10,300</td>
-        </tr>
+        {results.map((yearData) => (
+          <tr key={yearData.year}>
+            <td>{yearData.year}</td>
+            <td>{formatter.format(yearData.valueEndOfYear)}</td>
+            <td>{formatter.format(yearData.interest)}</td>
+            <td>TODO</td>
+            <td>TODO</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );
